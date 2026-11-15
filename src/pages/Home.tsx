@@ -14,8 +14,8 @@ import { site } from '../content/site'
 const subjectItems = subjectsWithCount.map((s) => ({ id: s.id, name: s.name, students: s.students }))
 const yearItems = recentYears.map((y) => ({ year: y.year, record: recordLabel(y.record) }))
 
-// Todo: text-[12px] font-medium — 맞는 글자 토큰 없음 (가까운 것: nav 12px/500/0.04em, caption 12px/400)
-const btn = 'min-h-8 border border-ink px-3 text-[12px] font-medium text-ink aria-pressed:bg-ink aria-pressed:text-paper'
+// Todo: text-[0.75rem] font-medium — 맞는 글자 토큰 없음 (가까운 것: nav 12px/500/0.04em, caption 12px/400)
+const btn = 'min-h-8 border border-ink px-3 text-[0.75rem] font-medium text-ink aria-pressed:bg-ink aria-pressed:text-paper'
 
 export default function Home() {
   const scene = useRef<HomeScene | null>(null)

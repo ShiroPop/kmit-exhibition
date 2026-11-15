@@ -40,8 +40,8 @@ export function ArchiveChapter({ years, active, anchors, onPick }: Props) {
           최근 다섯 해 · 그 이전은 아카이브에
         </p>
         <p
-          // Todo: leading-[1.8] — caption 토큰 행간은 1.7 / max-tab:text-[11px] — 모바일 caption 크기는 디자인 시스템에 없음
-          className="col-start-2 mt-4.5 text-caption leading-[1.8] max-tab:mt-3 max-tab:text-[11px]"
+          // Todo: leading-[1.8] — caption 토큰 행간은 1.7 / max-tab:text-[0.6875rem] — 모바일 caption 크기는 디자인 시스템에 없음
+          className="col-start-2 mt-4.5 text-caption leading-[1.8] max-tab:mt-3 max-tab:text-[0.6875rem]"
         >
           올해의 항성이 앞으로 나아가면, 그 아래에서 지나온 해들이 떠오른다.
           <br />

@@ -140,7 +140,7 @@ export function drawArchive(st: HomeState) {
     ctx.beginPath(); ctx.moveTo(ah[0], ah[1]); ctx.lineTo(lx - 30, ly); ctx.lineTo(lx, ly); ctx.stroke()
     ctx.lineWidth = 1
     trackBox(ctx, ah[0], ah[1], 14)
-    ctx.font = `400 ${10 * Math.max(1, S)}px ${TH.fontMono}`
+    ctx.font = `400 ${0.625 * TH.rem * Math.max(1, S)}px ${TH.fontMono}`
     ctx.fillStyle = inkA(0.7)
     ctx.textAlign = 'center'
     ctx.fillText(`trk.${st.past[st.yActive].year.title}`, ah[0], ah[1] - 22)

@@ -25,6 +25,8 @@ export interface Palette {
   plan: RGBA
   fontSans: string
   fontMono: string
+  /** 1rem의 px 값. 캔버스 글자 크기를 rem으로 적기 위해 */
+  rem: number
 }
 
 let probe: CanvasRenderingContext2D | null = null
@@ -69,6 +71,7 @@ export function readPalette(el: Element = document.documentElement): Palette {
     plan: c('plan-line'),
     fontSans: v('font-sans').trim() || '"Instrument Sans", Pretendard, sans-serif',
     fontMono: v('font-mono').trim() || '"IBM Plex Mono", monospace',
+    rem: parseFloat(getComputedStyle(document.documentElement).fontSize) || 16,
   }
 }
 

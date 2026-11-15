@@ -13,20 +13,20 @@ export function HomeHead() {
         {siteTitle}
       </h1>
       <p
-        // Todo: leading-[1.55] — body-s 토큰 행간은 1.8 / max-tab:text-[11px] — 모바일 body-s 크기는 디자인 시스템에 없음
-        className="col-start-2 text-body-s leading-[1.55] max-tab:text-[11px]"
+        // Todo: leading-[1.55] — body-s 토큰 행간은 1.8 / max-tab:text-[0.6875rem] — 모바일 body-s 크기는 디자인 시스템에 없음
+        className="col-start-2 text-body-s leading-[1.55] max-tab:text-[0.6875rem]"
       >
         SECTION 1 · 궤도 — 열두 개의 교과
       </p>
       <p
-        // Todo: leading-[1.55] — body-s 토큰 행간은 1.8 / max-tab:text-[11px] — 모바일 body-s 크기는 디자인 시스템에 없음
-        className="col-start-2 text-body-s leading-[1.55] max-tab:text-[11px]"
+        // Todo: leading-[1.55] — body-s 토큰 행간은 1.8 / max-tab:text-[0.6875rem] — 모바일 body-s 크기는 디자인 시스템에 없음
+        className="col-start-2 text-body-s leading-[1.55] max-tab:text-[0.6875rem]"
       >
         {site.school} {site.department} · 관측 기록 {recordLabel(recordNo)}
       </p>
       <p
-        // Todo: leading-[1.55] — body-s 토큰 행간은 1.8 / max-tab:text-[11px] — 모바일 body-s 크기는 디자인 시스템에 없음
-        className="col-start-2 text-body-s leading-[1.55] max-tab:text-[11px]"
+        // Todo: leading-[1.55] — body-s 토큰 행간은 1.8 / max-tab:text-[0.6875rem] — 모바일 body-s 크기는 디자인 시스템에 없음
+        className="col-start-2 text-body-s leading-[1.55] max-tab:text-[0.6875rem]"
       >
         model: orbit — 중심이 나아가는 동안, 그 둘레를 도는 궤도
       </p>
@@ -39,8 +39,8 @@ export function HomeMarginalia() {
   return (
     <div className="max-tab:hidden">
       <p
-        // Todo: text-[11px] leading-[1.8] — 맞는 글자 토큰 없음 (가까운 것: caption 12px/1.7)
-        className="absolute top-[54%] left-page-x text-[11px] leading-[1.8]"
+        // Todo: text-[0.6875rem] leading-[1.8] — 맞는 글자 토큰 없음 (가까운 것: caption 12px/1.7)
+        className="absolute top-[54%] left-page-x text-[0.6875rem] leading-[1.8]"
       >
         중심은 한 방향으로 나아가고, 궤도는 그 둘레를 돌며 뒤로 감긴다.
         <br />
@@ -49,8 +49,8 @@ export function HomeMarginalia() {
         궤도를 벗어난 선은 점선이 되어, 그대로 자기 길로 이어진다.
       </p>
       <p
-        // Todo: text-[14px] tracking-[0.04em] — 맞는 글자 토큰 없음 (가까운 것: body 14px/2)
-        className="absolute right-16 bottom-30 text-[14px] tracking-[0.04em] [text-orientation:sideways] [writing-mode:vertical-rl]"
+        // Todo: text-[0.875rem] tracking-[0.04em] — 맞는 글자 토큰 없음 (가까운 것: body 14px/2)
+        className="absolute right-16 bottom-30 text-[0.875rem] tracking-[0.04em] [text-orientation:sideways] [writing-mode:vertical-rl]"
       >
         PROJECT · {siteTitle} — {site.school} {site.department}
       </p>

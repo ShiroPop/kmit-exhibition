@@ -1,49 +1,39 @@
-/*
- * 궤도 졸업전시 — 디자인 시스템 토큰
- * 원본: https://claude.ai/artifact/5ZceCav1EfEDnMD7S3szgz (project/tokens.json)
- * 값을 바꿀 때는 디자인 시스템을 먼저 고치고 여기에 옮긴다.
- *
- * 1. 테마 값      :root(크림), [data-theme="black"]
- * 2. 모바일 값    @media (max-width: 700px)
- * 3. Tailwind 연결 @theme inline
- */
-
 /* ---------- 1. 테마 값 ---------- */
 
 :root {
   color-scheme: light;
 
   /* 바탕과 글자 */
-  --paper: #E9E4DC;
-  --paper-2: #DDD7CD;
-  --night: #18151B;
-  --ink: #2A2228;
-  --ink-dim: #6B6169;
+  --paper: #e9e4dc;
+  --paper-2: #ddd7cd;
+  --night: #18151b;
+  --ink: #2a2228;
+  --ink-dim: #6b6169;
   --line: rgba(42, 34, 40, 0.18);
   --grid-mark: rgba(42, 34, 40, 0.18);
   --axis: rgba(42, 34, 40, 0.35);
   --crop: rgba(42, 34, 40, 0.6);
-  --night-ink: #ECE6E1;
-  --night-dim: #9C929A;
-  --nav-current: #FFC37A;
-  --signal: #CE342C;
+  --night-ink: #ece6e1;
+  --night-dim: #9c929a;
+  --nav-current: #ffc37a;
+  --signal: #ce342c;
 
   /* 궤도 띠 */
-  --band-warm: #D1906E;
-  --band-warm-back: #F8E4D0;
-  --band-warm-edge: #924E3A;
-  --band-deep: #3E2C6A;
+  --band-warm: #d1906e;
+  --band-warm-back: #f8e4d0;
+  --band-warm-edge: #924e3a;
+  --band-deep: #3e2c6a;
   --band-deep-back: #624282;
-  --band-deep-edge: #22183A;
+  --band-deep-edge: #22183a;
   --band-line: var(--ink);
-  --band-line-back: #8C8088;
-  --planet: #F0A868;
+  --band-line-back: #8c8088;
+  --planet: #f0a868;
 
   /* 빛 */
-  --light-core: #FFF6EA;
-  --light-mid: #FAC682;
-  --light-edge: #F29650;
-  --light-point: #FFFFFF;
+  --light-core: #fff6ea;
+  --light-mid: #fac682;
+  --light-edge: #f29650;
+  --light-point: #ffffff;
   --light-halo: rgba(255, 244, 225, 0.7);
   --light-fade: rgba(255, 230, 200, 0);
   --light-glow: rgba(255, 214, 160, 0.5);
@@ -61,7 +51,7 @@
   --halftone-dark: rgba(146, 78, 58, 0.4);
   --grain-dark: rgba(0, 0, 0, 0.18);
   --grain-light: rgba(255, 255, 255, 0.3);
-  --plan-line: #F4EEE6;
+  --plan-line: #f4eee6;
 
   /* 선 두께: Tailwind에 해당 칸이 없어 변수로만 둔다. border-(length:--stroke-crop) */
   --stroke-hair: 1px;
@@ -73,26 +63,26 @@
 [data-theme="black"] {
   color-scheme: dark;
 
-  --paper: #18151B;
-  --paper-2: #24202A;
-  --night: #0F0D12;
-  --ink: #ECE6E1;
-  --ink-dim: #9C929A;
+  --paper: #18151b;
+  --paper-2: #24202a;
+  --night: #0f0d12;
+  --ink: #ece6e1;
+  --ink-dim: #9c929a;
   --line: rgba(236, 230, 225, 0.16);
   --grid-mark: rgba(236, 230, 225, 0.18);
   --axis: rgba(236, 230, 225, 0.35);
   --crop: rgba(236, 230, 225, 0.6);
-  --signal: #E8553F;
+  --signal: #e8553f;
 
-  --band-warm: #E29C74;
-  --band-warm-back: #76483A;
-  --band-warm-edge: #F6C49C;
-  --band-deep: #7C64C4;
+  --band-warm: #e29c74;
+  --band-warm-back: #76483a;
+  --band-warm-edge: #f6c49c;
+  --band-deep: #7c64c4;
   --band-deep-back: #463680;
-  --band-deep-edge: #C4B2EC;
+  --band-deep-edge: #c4b2ec;
   --band-line: var(--ink);
-  --band-line-back: #968C94;
-  --planet: #F4B070;
+  --band-line-back: #968c94;
+  --planet: #f4b070;
 
   --ring-dash: rgba(236, 172, 132, 0.45);
 
@@ -105,31 +95,31 @@
   --halftone-dark: rgba(226, 150, 110, 0.42);
   --grain-dark: rgba(0, 0, 0, 0.3);
   --grain-light: rgba(255, 255, 255, 0.2);
-  --plan-line: #ECE6E1;
+  --plan-line: #ece6e1;
 }
 
 /* ---------- 2. 글자 크기와 여백: 데스크톱 / 모바일(≤700px) ----------
  * 디자인 시스템의 *-m 스타일은 별도 클래스가 아니라, 같은 클래스의 모바일 값이다. */
 
 :root {
-  --type-display-record-size: 44px;
+  --type-display-record-size: 2.75rem; /* 44px */
   --type-display-record-leading: 1.1;
-  --type-display-statement-size: 40px;
-  --type-display-section-size: 30px;
+  --type-display-statement-size: 2.5rem; /* 40px */
+  --type-display-section-size: 1.875rem; /* 30px */
 
-  --page-x: 72px;     /* space-6 */
+  --page-x: 72px; /* space-6 */
   --section-y: 120px; /* space-7 */
 }
 
 @media (max-width: 700px) {
   :root {
-    --type-display-record-size: 32px;       /* display-record-m */
+    --type-display-record-size: 2rem; /* 32px, display-record-m */
     --type-display-record-leading: 1.15;
-    --type-display-statement-size: 26px;    /* display-statement-m */
-    --type-display-section-size: 24px;      /* display-section-m */
+    --type-display-statement-size: 1.625rem; /* 26px, display-statement-m */
+    --type-display-section-size: 1.5rem; /* 24px, display-section-m */
 
-    --page-x: 20px;     /* gutter-mobile */
-    --section-y: 72px;  /* space-6 */
+    --page-x: 20px; /* gutter-mobile */
+    --section-y: 72px; /* space-6 */
   }
 }
 
@@ -185,45 +175,45 @@
   --text-display-section--letter-spacing: -0.02em;
   --text-display-section--font-weight: 500;
 
-  --text-heading: 22px;
+  --text-heading: 1.375rem; /* 22px */
   --text-heading--line-height: 1.3;
   --text-heading--font-weight: 500;
 
-  --text-title: 15px;
+  --text-title: 0.9375rem; /* 15px */
   --text-title--line-height: 1.4;
   --text-title--font-weight: 500;
 
-  --text-label: 13px;
+  --text-label: 0.8125rem; /* 13px */
   --text-label--line-height: 1.3;
   --text-label--font-weight: 500;
 
-  --text-body: 14px;
+  --text-body: 0.875rem; /* 14px */
   --text-body--line-height: 2;
   --text-body--font-weight: 400;
 
-  --text-body-list: 14px;
+  --text-body-list: 0.875rem; /* 14px */
   --text-body-list--line-height: 1.8;
   --text-body-list--font-weight: 400;
 
-  --text-body-s: 13px;
+  --text-body-s: 0.8125rem; /* 13px */
   --text-body-s--line-height: 1.8;
   --text-body-s--font-weight: 400;
 
-  --text-caption: 12px;
+  --text-caption: 0.75rem; /* 12px */
   --text-caption--line-height: 1.7;
   --text-caption--font-weight: 400;
 
-  --text-nav: 12px;
+  --text-nav: 0.75rem; /* 12px */
   --text-nav--line-height: 1.2;
   --text-nav--letter-spacing: 0.04em;
   --text-nav--font-weight: 500;
 
-  --text-mono-label: 11px;
+  --text-mono-label: 0.6875rem; /* 11px */
   --text-mono-label--line-height: 1.4;
   --text-mono-label--letter-spacing: 0.04em;
   --text-mono-label--font-weight: 400;
 
-  --text-mono-micro: 10px;
+  --text-mono-micro: 0.625rem; /* 10px */
   --text-mono-micro--line-height: 1.6;
   --text-mono-micro--letter-spacing: 0.04em;
   --text-mono-micro--font-weight: 400;

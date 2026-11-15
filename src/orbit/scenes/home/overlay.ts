@@ -20,9 +20,9 @@ function mobileLabel(st: HomeState, hx: number, hy: number, title: string, sub: 
   ctx.fillStyle = inkA(1)
   ctx.textAlign = 'right'
   ctx.textBaseline = 'alphabetic'
-  ctx.font = `600 15px ${TH.fontSans}`
+  ctx.font = `600 ${0.9375 * TH.rem}px ${TH.fontSans}`
   ctx.fillText(title, rx, ry + 2)
-  ctx.font = `400 10px ${TH.fontMono}`
+  ctx.font = `400 ${0.625 * TH.rem}px ${TH.fontMono}`
   ctx.fillStyle = inkA(0.65)
   ctx.fillText(sub, rx, ry + 26)
   ctx.textAlign = 'left'
@@ -40,7 +40,7 @@ export function drawAnnotations(st: HomeState) {
     ctx.fillStyle = inkA(1)
     ctx.beginPath(); ctx.arc(fromX, fromY, 2, 0, Math.PI * 2); ctx.fill()
     ctx.beginPath(); ctx.arc(lx + 6, toY, 1.6, 0, Math.PI * 2); ctx.fill()
-    ctx.font = `400 ${10 * Math.max(1, S)}px ${TH.fontSans}`
+    ctx.font = `400 ${0.625 * TH.rem * Math.max(1, S)}px ${TH.fontSans}`
     ctx.textAlign = 'left'
     ctx.textBaseline = 'alphabetic'
     ctx.fillText(text, lx + 14, toY + 3.5)
