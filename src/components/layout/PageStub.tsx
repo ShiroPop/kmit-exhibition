@@ -6,10 +6,10 @@ export function PageStub({ title, label }: { title: string; label: string }) {
     <main className="grid-plus mx-auto min-h-[calc(100dvh-var(--spacing-nav-height))] max-w-page-max px-page-x py-section-y">
       <span className="crop-marks" />
       <p className="mb-10 flex items-baseline gap-3">
-        <b className="text-label">{title}</b>
-        <span className="font-mono text-mono-label text-ink-dim">{label}</span>
+        <b className="text-section-label">{title}</b>
+        <span className="font-mono text-section-label-en text-ink-dim">{label}</span>
       </p>
-      <p className="text-body text-ink-dim">
+      <p className="text-paragraph text-ink-dim">
         {site.school} {site.department} · 이 페이지는 준비 중입니다.
       </p>
     </main>

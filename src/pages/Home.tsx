@@ -67,10 +67,7 @@ export default function Home() {
             anchors={subjectEls}
             onPick={(i) => scene.current?.pickSubject(i)}
           />
-          <p
-            // Todo: tracking-[0.06em] — mono-micro 토큰 자간은 0.04em
-            className="absolute bottom-5.5 left-1/2 -translate-x-1/2 font-mono text-mono-micro whitespace-nowrap tracking-[0.06em] text-ink-dim max-tab:bottom-6.5"
-          >
+          <p className="absolute bottom-5.5 left-1/2 -translate-x-1/2 font-mono text-data-note whitespace-nowrap text-ink-dim max-tab:bottom-6.5">
             아래로 내려가면 지나온 해로 거슬러 갑니다 ↓
           </p>
         </div>

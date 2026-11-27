@@ -99,13 +99,27 @@
 }
 
 /* ---------- 2. 글자 크기와 여백: 데스크톱 / 모바일(≤700px) ----------
- * 디자인 시스템의 *-m 스타일은 별도 클래스가 아니라, 같은 클래스의 모바일 값이다. */
+ * 글자 크기는 이 단계에서만 고른다: 10 · 12 · 14 · 16, 그 위로는 4px씩.
+ * 단계는 :root에만 두어 text-14 같은 클래스는 만들지 않는다. 모바일에서 바뀌는 역할만 --type-*으로 둔다. */
 
 :root {
-  --type-display-record-size: 2.75rem; /* 44px */
-  --type-display-record-leading: 1.1;
-  --type-display-statement-size: 2.5rem; /* 40px */
-  --type-display-section-size: 1.875rem; /* 30px */
+  --fs-10: 0.625rem; /* 10px */
+  --fs-12: 0.75rem; /* 12px */
+  --fs-14: 0.875rem; /* 14px */
+  --fs-16: 1rem; /* 16px */
+  --fs-20: 1.25rem; /* 20px */
+  --fs-24: 1.5rem; /* 24px */
+  --fs-28: 1.75rem; /* 28px */
+  --fs-32: 2rem; /* 32px */
+  --fs-36: 2.25rem; /* 36px */
+  --fs-40: 2.5rem; /* 40px */
+  --fs-44: 2.75rem; /* 44px */
+
+  --type-stage-title: var(--fs-32);
+  --type-stage-meta: var(--fs-14);
+  --type-statement: var(--fs-40);
+  --type-record-number: var(--fs-44);
+  --type-record-number-leading: 1.1;
 
   --page-x: 72px; /* space-6 */
   --section-y: 120px; /* space-7 */
@@ -113,10 +127,11 @@
 
 @media (max-width: 700px) {
   :root {
-    --type-display-record-size: 2rem; /* 32px, display-record-m */
-    --type-display-record-leading: 1.15;
-    --type-display-statement-size: 1.625rem; /* 26px, display-statement-m */
-    --type-display-section-size: 1.5rem; /* 24px, display-section-m */
+    --type-stage-title: var(--fs-24);
+    --type-stage-meta: var(--fs-12);
+    --type-statement: var(--fs-28);
+    --type-record-number: var(--fs-32);
+    --type-record-number-leading: 1.15;
 
     --page-x: 20px; /* gutter-mobile */
     --section-y: 72px; /* space-6 */
@@ -152,71 +167,89 @@
   --color-band-line-back: var(--band-line-back);
   --color-planet: var(--planet);
 
-  /* 글꼴 */
+  /* 글꼴: 한글·영문 모두 Pretendard. 숫자·데이터 주석은 mono. */
   --font-*: initial;
-  --font-sans: "Instrument Sans", "Pretendard", -apple-system, sans-serif;
+  --font-sans: "Pretendard", -apple-system, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
 
-  /* 글자 스타일: 크기 + 행간 + 자간 + 굵기. mono-* 는 font-mono와 같이 쓴다. */
+  /* 글자 스타일: 역할 이름 = 크기 + 행간 + 굵기. 자간은 쓰지 않는다.
+   * 크기는 2절의 단계(--fs-*)에서만 고른다. mono 역할(data-note, section-label-en)은 font-mono와 같이 쓴다. */
   --text-*: initial;
 
-  --text-display-record: var(--type-display-record-size);
-  --text-display-record--line-height: var(--type-display-record-leading);
-  --text-display-record--letter-spacing: -0.02em;
-  --text-display-record--font-weight: 500;
+  /* 홈 */
+  --text-stage-title: var(--type-stage-title);
+  --text-stage-title--line-height: 1.125; /* 36px ÷ 32px */
+  --text-stage-title--font-weight: 500;
 
-  --text-display-statement: var(--type-display-statement-size);
-  --text-display-statement--line-height: 1.3;
-  --text-display-statement--letter-spacing: -0.02em;
-  --text-display-statement--font-weight: 500;
+  --text-stage-meta: var(--type-stage-meta);
+  --text-stage-meta--line-height: 1.55;
+  --text-stage-meta--font-weight: 400;
 
-  --text-display-section: var(--type-display-section-size);
-  --text-display-section--line-height: 1.35;
-  --text-display-section--letter-spacing: -0.02em;
-  --text-display-section--font-weight: 500;
+  --text-stage-lede: var(--fs-12);
+  --text-stage-lede--line-height: 1.8;
+  --text-stage-lede--font-weight: 400;
 
-  --text-heading: 1.375rem; /* 22px */
-  --text-heading--line-height: 1.3;
-  --text-heading--font-weight: 500;
+  --text-year-number: var(--fs-24);
+  --text-year-number--line-height: 1.3;
+  --text-year-number--font-weight: 500;
 
-  --text-title: 0.9375rem; /* 15px */
-  --text-title--line-height: 1.4;
-  --text-title--font-weight: 500;
+  --text-subject-name: var(--fs-12);
+  --text-subject-name--line-height: 1.7;
+  --text-subject-name--font-weight: 400;
 
-  --text-label: 0.8125rem; /* 13px */
-  --text-label--line-height: 1.3;
-  --text-label--font-weight: 500;
+  --text-cta: var(--fs-14);
+  --text-cta--line-height: 1.8;
+  --text-cta--font-weight: 400;
 
-  --text-body: 0.875rem; /* 14px */
-  --text-body--line-height: 2;
-  --text-body--font-weight: 400;
+  --text-data-note: var(--fs-10);
+  --text-data-note--line-height: 1.6;
+  --text-data-note--font-weight: 400;
 
-  --text-body-list: 0.875rem; /* 14px */
-  --text-body-list--line-height: 1.8;
-  --text-body-list--font-weight: 400;
+  /* 공통 */
+  --text-nav-item: var(--fs-12);
+  --text-nav-item--line-height: 1.2;
+  --text-nav-item--font-weight: 500;
 
-  --text-body-s: 0.8125rem; /* 13px */
-  --text-body-s--line-height: 1.8;
-  --text-body-s--font-weight: 400;
+  --text-section-label: var(--fs-14);
+  --text-section-label--line-height: 1.3;
+  --text-section-label--font-weight: 500;
 
-  --text-caption: 0.75rem; /* 12px */
-  --text-caption--line-height: 1.7;
-  --text-caption--font-weight: 400;
+  --text-section-label-en: var(--fs-12);
+  --text-section-label-en--line-height: 1.4;
+  --text-section-label-en--font-weight: 400;
 
-  --text-nav: 0.75rem; /* 12px */
-  --text-nav--line-height: 1.2;
-  --text-nav--letter-spacing: 0.04em;
-  --text-nav--font-weight: 500;
+  --text-paragraph: var(--fs-14);
+  --text-paragraph--line-height: 2;
+  --text-paragraph--font-weight: 400;
 
-  --text-mono-label: 0.6875rem; /* 11px */
-  --text-mono-label--line-height: 1.4;
-  --text-mono-label--letter-spacing: 0.04em;
-  --text-mono-label--font-weight: 400;
+  /* 인트로 */
+  --text-statement: var(--type-statement);
+  --text-statement--line-height: 1.3;
+  --text-statement--font-weight: 500;
 
-  --text-mono-micro: 0.625rem; /* 10px */
-  --text-mono-micro--line-height: 1.6;
-  --text-mono-micro--letter-spacing: 0.04em;
-  --text-mono-micro--font-weight: 400;
+  --text-record-number: var(--type-record-number);
+  --text-record-number--line-height: var(--type-record-number-leading);
+  --text-record-number--font-weight: 500;
+
+  --text-keyword-title: var(--fs-24);
+  --text-keyword-title--line-height: 1.3;
+  --text-keyword-title--font-weight: 500;
+
+  --text-legend-title: var(--fs-16);
+  --text-legend-title--line-height: 1.4;
+  --text-legend-title--font-weight: 500;
+
+  --text-dept-list: var(--fs-14);
+  --text-dept-list--line-height: 1.8;
+  --text-dept-list--font-weight: 400;
+
+  --text-keyword-desc: var(--fs-14);
+  --text-keyword-desc--line-height: 1.8;
+  --text-keyword-desc--font-weight: 400;
+
+  --text-legend-desc: var(--fs-12);
+  --text-legend-desc--line-height: 1.7;
+  --text-legend-desc--font-weight: 400;
 
   /* 간격: Tailwind 기본 4px 배수(p-4 = 16px). 디자인 시스템 space-1~7은 이 배수로 쓴다.
    * space-1 = 2(8px), space-2 = 4(16px), space-3 = 7(28px), space-4 = 10(40px),

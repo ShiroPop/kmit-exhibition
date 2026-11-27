@@ -20,7 +20,7 @@ function mobileLabel(st: HomeState, hx: number, hy: number, title: string, sub: 
   ctx.fillStyle = inkA(1)
   ctx.textAlign = 'right'
   ctx.textBaseline = 'alphabetic'
-  ctx.font = `600 ${0.9375 * TH.rem}px ${TH.fontSans}`
+  ctx.font = `600 ${1 * TH.rem}px ${TH.fontSans}`
   ctx.fillText(title, rx, ry + 2)
   ctx.font = `400 ${0.625 * TH.rem}px ${TH.fontMono}`
   ctx.fillStyle = inkA(0.65)

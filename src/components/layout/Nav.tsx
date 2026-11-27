@@ -10,9 +10,8 @@ const items = [
 
 /** 주 메뉴. 두 테마 모두 어두운 면(night) 위에 둔다. */
 export function Nav() {
-  // Todo: text-[0.75rem] font-medium — 맞는 글자 토큰 없음 (가까운 것: nav 12px/500/0.04em, caption 12px/400)
   const btn =
-    "min-h-8 border border-ink px-3 text-[0.75rem] font-medium text-ink aria-pressed:bg-ink aria-pressed:text-paper";
+    "min-h-8 border border-night-ink px-3 text-nav-item text-night-ink aria-pressed:bg-night-ink aria-pressed:text-night";
 
   const [theme, setTheme] = useTheme();
 
@@ -28,7 +27,7 @@ export function Nav() {
               to={it.to}
               end={it.end}
               className={({ isActive }) =>
-                `inline-flex min-h-11 items-center text-nav no-underline ${isActive ? "nav-arc text-nav-current" : ""}`
+                `inline-flex min-h-11 items-center text-nav-item no-underline ${isActive ? "nav-arc text-nav-current" : ""}`
               }
             >
               {it.label}
@@ -37,7 +36,7 @@ export function Nav() {
         ))}
       </ul>
       <div className="flex items-center gap-4">
-        <div className="pointer-events-auto right-30 flex gap-2 max-tab:hidden">
+        <div className="flex gap-2 max-tab:hidden">
           <button type="button" className={btn} aria-pressed={theme === "cream"} onClick={() => setTheme("cream")}>
             크림
           </button>
@@ -45,10 +44,7 @@ export function Nav() {
             블랙
           </button>
         </div>
-        <span
-          // Todo: tracking-[0.06em] — README의 로고 KMIT 자간 0.06em, 토큰은 없음
-          className="ml-auto text-nav tracking-[0.06em]"
-        >
+        <span className="text-nav-item">
           KMIT
         </span>
       </div>

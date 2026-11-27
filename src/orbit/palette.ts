@@ -69,7 +69,7 @@ export function readPalette(el: Element = document.documentElement): Palette {
     },
     ringDash: c('ring-dash'),
     plan: c('plan-line'),
-    fontSans: v('font-sans').trim() || '"Instrument Sans", Pretendard, sans-serif',
+    fontSans: v('font-sans').trim() || 'Pretendard, sans-serif',
     fontMono: v('font-mono').trim() || '"IBM Plex Mono", monospace',
     rem: parseFloat(getComputedStyle(document.documentElement).fontSize) || 16,
   }

@@ -37,17 +37,17 @@ export function SubjectList({ items, active, anchors, onPick }: Props) {
             onFocus={() => onPick(i)}
             onMouseLeave={() => onPick(null)}
             onBlur={() => onPick(null)}
-            className="group col-span-full grid min-h-7 grid-cols-subgrid items-center text-caption text-ink-dim no-underline data-active:font-semibold data-active:text-ink"
+            className="group col-span-full grid min-h-7 grid-cols-subgrid items-center text-subject-name text-ink-dim no-underline data-active:font-semibold data-active:text-ink"
           >
             <span className="size-1 rounded-round bg-current" />
-            <span className="font-mono text-mono-micro">{s.id}</span>
+            <span className="font-mono text-data-note">{s.id}</span>
             <span className="grid">
               <span className="col-start-1 row-start-1">{s.name}</span>
               <span aria-hidden="true" className="invisible col-start-1 row-start-1 font-semibold">
                 {s.name}
               </span>
             </span>
-            <span className="invisible text-right font-mono text-mono-micro text-ink-dim group-data-active:visible">
+            <span className="invisible text-right font-mono text-data-note text-ink-dim group-data-active:visible">
               행성 {s.students}
             </span>
           </Link>
