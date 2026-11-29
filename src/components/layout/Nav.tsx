@@ -1,5 +1,6 @@
 import { NavLink } from "react-router";
 import { useTheme } from "../../hooks/useTheme";
+import { Moon, Sun } from "lucide-react";
 
 const items = [
   { to: "/", label: "HOME", end: true },
@@ -10,9 +11,6 @@ const items = [
 
 /** 주 메뉴. 두 테마 모두 어두운 면(night) 위에 둔다. */
 export function Nav() {
-  const btn =
-    "min-h-8 border border-night-ink px-3 text-nav-item text-night-ink aria-pressed:bg-night-ink aria-pressed:text-night";
-
   const [theme, setTheme] = useTheme();
 
   return (
@@ -36,17 +34,26 @@ export function Nav() {
         ))}
       </ul>
       <div className="flex items-center gap-4">
-        <div className="flex gap-2 max-tab:hidden">
-          <button type="button" className={btn} aria-pressed={theme === "cream"} onClick={() => setTheme("cream")}>
-            크림
-          </button>
-          <button type="button" className={btn} aria-pressed={theme === "black"} onClick={() => setTheme("black")}>
-            블랙
-          </button>
-        </div>
-        <span className="text-nav-item">
-          KMIT
-        </span>
+        <button
+          type="button"
+          role="switch"
+          aria-checked={theme === "black"}
+          aria-label="블랙 테마"
+          onClick={() => setTheme(theme === "cream" ? "black" : "cream")}
+          className="group relative flex size-12 items-center justify-center overflow-hidden"
+        >
+          <span
+            className={`absolute flex size-7.5 origin-[50%_200%] items-center justify-center ${theme === "cream" ? "animate-[rise-animation_1s_forwards]" : "animate-[set-animation_1s_forwards]"}`}
+          >
+            <Sun className="transition duration-500 group-hover:scale-120 group-hover:text-nav-current" />
+          </span>
+          <span
+            className={`absolute flex size-7.5 origin-[50%_200%] items-center justify-center ${theme === "black" ? "animate-[rise-animation_1s_forwards]" : "animate-[set-animation_1s_forwards]"}`}
+          >
+            <Moon className="transition duration-500 group-hover:scale-120 group-hover:text-nav-current" />
+          </span>
+        </button>
+        <span className="text-nav-item max-tab:hidden">KMIT</span>
       </div>
     </nav>
   );

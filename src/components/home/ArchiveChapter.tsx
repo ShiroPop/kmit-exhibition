@@ -1,17 +1,17 @@
-import type { RefObject } from 'react'
-import { Link } from 'react-router'
+import type { RefObject } from "react";
+import { Link } from "react-router";
 
 export interface YearItem {
-  year: number
-  record: string
+  year: number;
+  record: string;
 }
 
 interface Props {
-  years: YearItem[]
-  active: number
+  years: YearItem[];
+  active: number;
   /** 캔버스가 지시선을 그을 자리 */
-  anchors: RefObject<(HTMLElement | null)[]>
-  onPick: (n: number | null) => void
+  anchors: RefObject<(HTMLElement | null)[]>;
+  onPick: (n: number | null) => void;
 }
 
 /** 스크롤 끝의 "지나온 궤도" 블록과 최근 다섯 해 목록 */
@@ -23,12 +23,8 @@ export function ArchiveChapter({ years, active, anchors, onPick }: Props) {
         <h2 id="h-archive" className="col-start-2 mb-3 text-stage-title">
           지나온 궤도
         </h2>
-        <p className="col-start-2 text-stage-meta">
-          SECTION 2 · 아카이브 — 지난 해의 항성들
-        </p>
-        <p className="col-start-2 text-stage-meta">
-          최근 다섯 해 · 그 이전은 아카이브에
-        </p>
+        <p className="col-start-2 text-stage-meta">SECTION 2 · 아카이브 — 지난 해의 항성들</p>
+        <p className="col-start-2 text-stage-meta">최근 다섯 해 · 그 이전은 아카이브에</p>
         <p className="col-start-2 mt-4.5 text-stage-lede max-tab:mt-3">
           올해의 항성이 앞으로 나아가면, 그 아래에서 지나온 해들이 떠오른다.
           <br />
@@ -51,9 +47,11 @@ export function ArchiveChapter({ years, active, anchors, onPick }: Props) {
         {years.map((y, n) => (
           <li key={y.year} className="col-span-full grid grid-cols-subgrid">
             <Link
-              ref={(el) => { anchors.current[n] = el }}
+              ref={(el) => {
+                anchors.current[n] = el;
+              }}
               to={`/archive#y${y.year}`}
-              data-active={n === active ? '' : undefined}
+              data-active={n === active ? "" : undefined}
               onMouseEnter={() => onPick(n)}
               onFocus={() => onPick(n)}
               onMouseLeave={() => onPick(null)}
@@ -61,18 +59,11 @@ export function ArchiveChapter({ years, active, anchors, onPick }: Props) {
               className="group col-span-full grid min-h-11 grid-cols-subgrid items-baseline py-1.5 text-ink-dim no-underline data-active:text-ink"
             >
               <span className="size-1.25 self-center rounded-round bg-current" />
-              <b className="text-year-number group-data-active:font-semibold">
-                {y.year}
-              </b>
-              <span className="font-mono text-data-note">
-                관측 기록 {y.record}
-                <br />
-                전시 보기
-              </span>
+              <b className="text-year-number group-data-active:font-semibold">{y.year}</b>
             </Link>
           </li>
         ))}
       </ol>
     </>
-  )
+  );
 }

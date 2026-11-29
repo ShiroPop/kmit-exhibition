@@ -115,8 +115,8 @@
   --fs-40: 2.5rem; /* 40px */
   --fs-44: 2.75rem; /* 44px */
 
-  --type-stage-title: var(--fs-32);
-  --type-stage-meta: var(--fs-14);
+  --type-stage-title: var(--fs-44);
+  --type-stage-meta: var(--fs-16);
   --type-statement: var(--fs-40);
   --type-record-number: var(--fs-44);
   --type-record-number-leading: 1.1;
@@ -127,13 +127,13 @@
 
 @media (max-width: 700px) {
   :root {
-    --type-stage-title: var(--fs-24);
+    --type-stage-title: var(--fs-32);
     --type-stage-meta: var(--fs-12);
     --type-statement: var(--fs-28);
     --type-record-number: var(--fs-32);
     --type-record-number-leading: 1.15;
 
-    --page-x: 20px; /* gutter-mobile */
+    --page-x: 28px; /* gutter-mobile */
     --section-y: 72px; /* space-6 */
   }
 }
