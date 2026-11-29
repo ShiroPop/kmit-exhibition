@@ -24,10 +24,14 @@ export default function Home() {
   const [yActive, setYActive] = useState(0);
   const navigate = useNavigate();
 
-  useScrollProgress((p) => scene.current?.setProgress(p));
+  const progress = useRef(0); // 장면이 만들어지기 전에 온 진행도를 담아 둔다
+  useScrollProgress((p) => {
+    progress.current = p;
+    scene.current?.setProgress(p);
+  });
 
-  const create = (canvas: HTMLCanvasElement) =>
-    createHomeScene(canvas, {
+  const create = (canvas: HTMLCanvasElement) => {
+    const created = createHomeScene(canvas, {
       subjects: subjectsWithCount.map((s) => ({
         n: s.students,
         band: s.band,
@@ -49,6 +53,9 @@ export default function Home() {
       onSelectSubject: (i) => navigate(`/works#s${subjectsWithCount[i].id}`),
       onSelectYear: (n) => navigate(`/archive#y${recentYears[n].year}`),
     });
+    created.setProgress(progress.current);
+    return created;
+  };
 
   return (
     <div className="overflow-x-clip">
