@@ -59,7 +59,8 @@ export default function Home() {
 
   return (
     <div className="overflow-x-clip">
-      <div className="fixed inset-x-0 top-nav-height bottom-0">
+      {/* 내비 물방울(Nav.tsx BUMP_H 8px) 자리에 캔버스가 비쳐 보이게 8px 위에서 시작한다 */}
+      <div className="fixed inset-x-0 top-[calc(var(--spacing-nav-height)---spacing(2))] bottom-0">
         <OrbitCanvas create={create} sceneRef={scene} className="block size-full" />
       </div>
 

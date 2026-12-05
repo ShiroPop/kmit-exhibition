@@ -47,6 +47,7 @@
   --atmo-core: rgba(250, 198, 130, 0.9);
   --atmo-deep: rgba(62, 44, 106, 0.88);
   --atmo-deep-2: rgba(98, 66, 130, 0.6);
+  --atmo-works-deep: rgba(62, 44, 106, 0.5); /* 작품 히어로: 시안 히어로의 보라 투명도(0.5) */
   --halftone-light: rgba(255, 240, 226, 0.75);
   --halftone-dark: rgba(146, 78, 58, 0.4);
   --grain-dark: rgba(0, 0, 0, 0.18);
@@ -91,6 +92,7 @@
   --atmo-core: rgba(250, 198, 130, 0.82);
   --atmo-deep: rgba(82, 60, 160, 0.62);
   --atmo-deep-2: rgba(120, 88, 188, 0.42);
+  --atmo-works-deep: var(--atmo-deep); /* 블랙은 지금 그대로 */
   --halftone-light: rgba(255, 240, 226, 0.5);
   --halftone-dark: rgba(226, 150, 110, 0.42);
   --grain-dark: rgba(0, 0, 0, 0.3);
@@ -256,6 +258,23 @@
   --text-legend-desc: var(--fs-12);
   --text-legend-desc--line-height: 1.7;
   --text-legend-desc--font-weight: 400;
+
+  /* 작품 */
+  --text-works-title: var(--fs-28); /* 시안 30px → 가까운 단계 28 */
+  --text-works-title--line-height: 1.3;
+  --text-works-title--font-weight: 500;
+
+  --text-grade-tab: var(--fs-16); /* 시안 15px → 가까운 단계 16 */
+  --text-grade-tab--line-height: 1.4;
+  --text-grade-tab--font-weight: 400;
+
+  --text-subject-title: var(--fs-24);
+  --text-subject-title--line-height: 1.3;
+  --text-subject-title--font-weight: 600;
+
+  --text-subject-desc: var(--fs-12);
+  --text-subject-desc--line-height: 1.6;
+  --text-subject-desc--font-weight: 400;
 
   /* 간격: Tailwind 기본 4px 배수(p-4 = 16px). 디자인 시스템 space-1~7은 이 배수로 쓴다.
    * space-1 = 2(8px), space-2 = 4(16px), space-3 = 7(28px), space-4 = 10(40px),

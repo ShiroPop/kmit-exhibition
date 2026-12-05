@@ -1,12 +1,15 @@
 import { archive } from './archive'
 import { students } from './students'
 import { subjects } from './subjects'
+import { works } from './works'
+import worksDisplay from './works-display.json'
 
 // 원본 데이터에서 계산되는 값. 여기 있는 숫자는 손으로 적지 않는다.
 
 export const pad2 = (n: number) => String(n).padStart(2, '0')
 
 export const studentsIn = (subjectId: string) => students.filter((s) => s.subjects.includes(subjectId))
+export const worksIn = (subjectId: string) => works.filter((w) => w.subject === subjectId)
 
 export const subjectsWithCount = subjects.map((s) => ({ ...s, students: studentsIn(s.id).length }))
 
@@ -18,3 +21,14 @@ export const recordLabel = (n: number) => `No.${pad2(n)}`
 export const recentYears = [...archive].sort((a, b) => b.year - a.year).slice(0, 5)
 
 export const graduates = students.filter((s) => s.grade === 3).length
+
+/** 작품 이미지 비율. works-display.json의 thumbRatio에 이름을 적어 고른다 */
+const THUMB_RATIOS = {
+  square: '1 / 1', // 정사각형
+  a4: '210 / 297', // A4 세로(210 × 297mm)
+}
+
+/** 목록에 없는 이름을 적으면 정사각형 */
+export const thumbRatio = Object.hasOwn(THUMB_RATIOS, worksDisplay.thumbRatio)
+  ? THUMB_RATIOS[worksDisplay.thumbRatio as keyof typeof THUMB_RATIOS]
+  : THUMB_RATIOS.square

@@ -16,7 +16,7 @@ export interface Palette {
   signal: string
   planet: RGBA
   band: Record<BandStyle, BandColors>
-  atmo: { peach: RGBA; orange: RGBA; core: RGBA; deep: RGBA; deep2: RGBA }
+  atmo: { peach: RGBA; orange: RGBA; core: RGBA; deep: RGBA; deep2: RGBA; worksDeep: RGBA }
   halftone: { light: RGBA; dark: RGBA }
   /** 그레인 세기(토큰의 투명도) */
   grain: { dark: number; light: number }
@@ -60,7 +60,7 @@ export function readPalette(el: Element = document.documentElement): Palette {
       deep: band('deep'),
       line: { f: c('band-line'), b: c('band-line-back'), s: c('band-line') },
     },
-    atmo: { peach: c('atmo-peach'), orange: c('atmo-orange'), core: c('atmo-core'), deep: c('atmo-deep'), deep2: c('atmo-deep-2') },
+    atmo: { peach: c('atmo-peach'), orange: c('atmo-orange'), core: c('atmo-core'), deep: c('atmo-deep'), deep2: c('atmo-deep-2'), worksDeep: c('atmo-works-deep') },
     halftone: { light: c('halftone-light'), dark: c('halftone-dark') },
     grain: { dark: c('grain-dark')[3], light: c('grain-light')[3] },
     light: {

@@ -18,7 +18,7 @@ const BUMP_H = 8;
 const BUMP_HALF = 36;
 /* 1px 선이 흐려지지 않게 픽셀 가운데(0.5)에 긋는다 */
 const BASE = 0.5;
-/* 채움은 nav 맨 아래(1)까지 내려야 선 아래로 nav 검정이 비치지 않는다 */
+/* svg는 nav 맨 아래 1px 줄(h-px)에 있다. svg 기준으로 nav 위쪽 끝은 BOTTOM - nav 높이 */
 const BOTTOM = 1;
 
 /** 가운데 x, 높이 h인 솟음. 3차 베지어 두 개로 종 모양을 만든다 */
@@ -36,9 +36,9 @@ function linePath(x: number, h: number, width: number) {
   return `M0 ${BASE} H${x - BUMP_HALF} ${bumpCurve(x, h)} H${width}`;
 }
 
-/** 솟음 안쪽 면. 페이지 바탕색으로 채워서 아래 면이 올라온 것처럼 보이게 한다 */
-function fillPath(x: number, h: number) {
-  return `M${x - BUMP_HALF} ${BOTTOM} V${BASE} ${bumpCurve(x, h)} V${BOTTOM} Z`;
+/** nav 바탕: 바닥선 위쪽만 칠한다. 솟음 안쪽은 비워서 아래 내용이 비쳐 보이게 한다 */
+function fillPath(x: number, h: number, width: number, height: number) {
+  return `${linePath(x, h, width)} V${BOTTOM - height} H0 Z`;
 }
 
 /** 주 메뉴. 두 테마 모두 어두운 면(night) 위에 둔다. */
@@ -66,7 +66,7 @@ export function Nav() {
     if (!nav) return;
     const { x, h } = bump.current;
     linePathRef.current?.setAttribute("d", linePath(x, h, nav.clientWidth));
-    fillPathRef.current?.setAttribute("d", fillPath(x, h));
+    fillPathRef.current?.setAttribute("d", fillPath(x, h, nav.clientWidth, nav.clientHeight));
   };
 
   // 메뉴가 바뀌면 이전 자리는 가라앉고, 새 메뉴 아래에서 물방울이 튀듯 또옥 솟는다
@@ -119,13 +119,13 @@ export function Nav() {
     <nav
       ref={navRef}
       aria-label="주 메뉴"
-      className="sticky top-0 z-30 flex justify-between h-nav-height items-center gap-10 border-night-ink bg-night px-page-x text-night-ink max-tab:gap-4 max-tab:border-b"
+      className="sticky top-0 z-30 flex justify-between h-nav-height items-center gap-10 border-night-ink max-tab:bg-night px-page-x text-night-ink max-tab:gap-4 max-tab:border-b"
     >
       <svg
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-px w-full overflow-visible max-tab:hidden"
+        className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-px w-full overflow-visible max-tab:hidden"
       >
-        <path ref={fillPathRef} className="fill-paper" />
+        <path ref={fillPathRef} className="fill-night" />
         <path ref={linePathRef} className="fill-none stroke-night-ink" style={{ strokeWidth: "var(--stroke-hair)" }} />
       </svg>
       <ul className="flex gap-9 max-tab:min-w-0 max-tab:gap-4 max-tab:overflow-x-auto">
