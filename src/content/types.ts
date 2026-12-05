@@ -30,6 +30,16 @@ export interface Work {
   images: string[]
 }
 
+/** 교육과정의 한 학년 */
+export interface CurriculumYear {
+  grade: string
+  /** 모두 듣는 과목 */
+  common: string[]
+  /** 2D·3D 갈래 과목(2학년부터) */
+  d2?: string[]
+  d3?: string[]
+}
+
 /** 지난 해 한 번의 기록 */
 export interface PastYear {
   year: number

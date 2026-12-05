@@ -123,6 +123,7 @@
   --type-statement: var(--fs-40);
   --type-record-number: var(--fs-44);
   --type-record-number-leading: 1.1;
+  --type-dept-name: var(--fs-28); /* 시안 30px → 가까운 단계 28 */
 
   --page-x: 72px; /* space-6 */
   --section-y: 120px; /* space-7 */
@@ -136,6 +137,7 @@
     --type-statement: var(--fs-28);
     --type-record-number: var(--fs-32);
     --type-record-number-leading: 1.15;
+    --type-dept-name: var(--fs-24);
 
     --page-x: 28px; /* gutter-mobile */
     --section-y: 72px; /* space-6 */
@@ -238,6 +240,10 @@
   --text-record-number: var(--type-record-number);
   --text-record-number--line-height: var(--type-record-number-leading);
   --text-record-number--font-weight: 500;
+
+  --text-dept-name: var(--type-dept-name);
+  --text-dept-name--line-height: 1.35;
+  --text-dept-name--font-weight: 500;
 
   --text-keyword-title: var(--fs-24);
   --text-keyword-title--line-height: 1.3;
