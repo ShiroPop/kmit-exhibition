@@ -1,4 +1,4 @@
-import { createBrowserRouter } from 'react-router'
+import { createHashRouter } from 'react-router'
 import { RouterProvider } from 'react-router/dom'
 import { Layout } from './components/layout/Layout'
 import Home from './pages/Home'
@@ -8,7 +8,7 @@ import WorkDetail from './pages/WorkDetail'
 import Student from './pages/Student'
 import Archive from './pages/Archive'
 
-const router = createBrowserRouter([
+const router = createHashRouter([
   {
     element: <Layout />,
     children: [
@@ -20,7 +20,7 @@ const router = createBrowserRouter([
       { path: 'archive', element: <Archive /> },
     ],
   },
-], { basename: import.meta.env.BASE_URL })
+])
 
 export default function App() {
   return <RouterProvider router={router} />
