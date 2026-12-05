@@ -1,0 +1,2 @@
+# React가 아닌 궤도 계산·캔버스 파일(src/orbit)은 Prettier로 정렬하지 않는다
+src/orbit/
