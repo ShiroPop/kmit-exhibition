@@ -18,13 +18,12 @@ interface Props {
 export function ArchiveChapter({ years, active, anchors, onPick }: Props) {
   return (
     <>
-      <div className="absolute bottom-24 left-page-x grid max-w-115 grid-cols-[10px_auto] gap-x-4 max-tab:right-page-x max-tab:bottom-16 max-tab:max-w-none max-tab:grid-cols-[6px_auto] max-tab:gap-x-2.5">
-        <div className="row-span-5 mt-1 h-15.5 bg-ink max-tab:h-11.5" />
-        <h2 id="h-archive" className="col-start-2 mb-3 text-stage-title">
+      <div className="absolute bottom-24 left-page-x grid max-w-115 max-tab:right-page-x max-tab:bottom-16 max-tab:max-w-none max-tab:grid-cols-[6px_auto] max-tab:gap-x-2.5">
+        <h2 id="h-archive" className="col-start-2 mb-3 text-stage-subtitle">
           지나온 궤도
         </h2>
-        <p className="col-start-2 text-stage-meta">SECTION 2 · 아카이브 — 지난 해의 항성들</p>
-        <p className="col-start-2 text-stage-meta">최근 다섯 해 · 그 이전은 아카이브에</p>
+        <p className="col-start-2 text-stage-meta">아카이브 - 지난 해의 항성들</p>
+        <p className="col-start-2 text-stage-meta">최근 다섯 개의 해</p>
         <p className="col-start-2 mt-4.5 text-stage-lede max-tab:mt-3">
           올해의 항성이 앞으로 나아가면, 그 아래에서 지나온 해들이 떠오른다.
           <br />

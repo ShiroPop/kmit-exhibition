@@ -40,7 +40,7 @@ export default function Home() {
       })),
       years: recentYears.map((y) => ({
         title: String(y.year),
-        sub: `관측 기록 ${recordLabel(y.record)} · 전시 보기`,
+        sub: `관측 기록 ${recordLabel(y.record)}`,
         count: y.graduates,
       })),
       labels: { center: `중심 · ${site.school}`, ahead: "나아가는 방향", behind: "지나온 길" },

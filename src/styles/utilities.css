@@ -67,22 +67,6 @@
   }
 }
 
-/* 지금 보는 메뉴 아래의 둥근 호. 색은 글자색(currentColor)을 따른다: text-nav-current와 같이 쓴다. */
-@utility nav-arc {
-  position: relative;
-
-  &::after {
-    content: "";
-    position: absolute;
-    left: -6px;
-    right: -6px;
-    bottom: 6px;
-    height: 6px;
-    border-bottom: var(--stroke-hair) solid currentColor;
-    border-radius: 0 0 50% 50%;
-  }
-}
-
 /* 테마 버튼의 해·달: 아이콘 아래(50% 200%)를 축으로 반 바퀴 돌며 뜨고 진다.
  * Nav.tsx에서 origin-[50%_200%]와 같이 쓴다. 값은 sirius7.tistory.com/143 기준. */
 @keyframes rise-animation {

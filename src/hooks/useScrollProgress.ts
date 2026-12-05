@@ -22,7 +22,6 @@ export function useScrollProgress(onProgress: (p: number) => void) {
     if (lenis) {
       lenis.on('scroll', ScrollTrigger.update)
       gsap.ticker.add(tick)
-      gsap.ticker.lagSmoothing(0)
     }
     const trigger = ScrollTrigger.create({ start: 0, end: 'max', onUpdate: (self) => report(self.progress) })
     report(trigger.progress)

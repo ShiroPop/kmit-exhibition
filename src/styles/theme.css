@@ -116,6 +116,7 @@
   --fs-44: 2.75rem; /* 44px */
 
   --type-stage-title: var(--fs-44);
+  --type-stage-subtitle: var(--fs-32);
   --type-stage-meta: var(--fs-16);
   --type-statement: var(--fs-40);
   --type-record-number: var(--fs-44);
@@ -128,6 +129,7 @@
 @media (max-width: 700px) {
   :root {
     --type-stage-title: var(--fs-32);
+    --type-stage-subtitle: var(--fs-28);
     --type-stage-meta: var(--fs-12);
     --type-statement: var(--fs-28);
     --type-record-number: var(--fs-32);
@@ -180,6 +182,10 @@
   --text-stage-title: var(--type-stage-title);
   --text-stage-title--line-height: 1.125; /* 36px ÷ 32px */
   --text-stage-title--font-weight: 500;
+
+  --text-stage-subtitle: var(--type-stage-subtitle);
+  --text-stage-subtitle--line-height: 1.125; /* 36px ÷ 32px */
+  --text-stage-subtitle--font-weight: 600;
 
   --text-stage-meta: var(--type-stage-meta);
   --text-stage-meta--line-height: 1.55;
