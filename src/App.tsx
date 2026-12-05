@@ -20,7 +20,7 @@ const router = createBrowserRouter([
       { path: 'archive', element: <Archive /> },
     ],
   },
-])
+], { basename: import.meta.env.BASE_URL })
 
 export default function App() {
   return <RouterProvider router={router} />
