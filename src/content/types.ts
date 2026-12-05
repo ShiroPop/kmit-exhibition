@@ -46,4 +46,8 @@ export interface PastYear {
   /** 관측 기록 번호(No.01부터) */
   record: number
   graduates: number
+  /** 아카이브 페이지에 나오는 그 해의 소개 */
+  desc: string
+  /** 그 해 전시 사이트 주소. 없으면 바로가기 버튼이 눌리지 않는다 */
+  url?: string
 }
