@@ -44,8 +44,9 @@ export default function Works() {
 
   return (
     <>
+      {/* 작품 페이지는 테마 전환 없이 히어로는 블랙, 아래(학년 탭~교과)는 크림으로 고정한다 */}
       {/* 내비 물방울(Nav.tsx BUMP_H 8px) 자리에 히어로가 비쳐 보이게 8px 밀어 올린다 */}
-      <header ref={hero} className="relative -mt-2 h-60 overflow-hidden">
+      <header ref={hero} data-theme="black" className="relative -mt-2 h-60 overflow-hidden bg-paper text-ink">
         <OrbitCanvas create={create} sceneRef={scene} className="absolute inset-0 block size-full" />
         <span className="crop-marks" />
         <div className="pointer-events-none absolute top-10 left-page-x">
@@ -56,28 +57,30 @@ export default function Works() {
         </div>
       </header>
 
-      <div ref={tabs} role="group" aria-label="학년" className="sticky top-nav-height z-20 grid grid-cols-2 border-b border-line bg-paper">
-        {GRADES.map((g) => (
-          <button
-            key={g}
-            type="button"
-            aria-pressed={g === grade}
-            onClick={() => pickGrade(g)}
-            className="relative flex min-h-16 items-center justify-center gap-2 text-grade-tab text-ink-dim not-first:before:absolute not-first:before:inset-y-4.5 not-first:before:left-0 not-first:before:w-px not-first:before:bg-line aria-pressed:font-semibold aria-pressed:text-ink after:absolute after:-bottom-px after:left-1/2 after:hidden after:h-0.75 after:w-16 after:-translate-x-1/2 after:bg-ink aria-pressed:after:block"
-          >
-            {g}학년
-            <small className="font-mono text-data-note text-ink-dim">{gradeRange(g)}</small>
-          </button>
-        ))}
-      </div>
-
-      <main>
-        {subjectsWithCount
-          .filter((s) => s.grade === grade)
-          .map((s) => (
-            <SubjectSection key={s.id} subject={s} works={worksIn(s.id)} />
+      <div data-theme="cream" className="bg-paper text-ink">
+        <div ref={tabs} role="group" aria-label="학년" className="sticky top-nav-height z-20 grid grid-cols-2 border-b border-line bg-paper">
+          {GRADES.map((g) => (
+            <button
+              key={g}
+              type="button"
+              aria-pressed={g === grade}
+              onClick={() => pickGrade(g)}
+              className="relative flex min-h-16 items-center justify-center gap-2 text-grade-tab text-ink-dim not-first:before:absolute not-first:before:inset-y-4.5 not-first:before:left-0 not-first:before:w-px not-first:before:bg-line aria-pressed:font-semibold aria-pressed:text-ink after:absolute after:-bottom-px after:left-1/2 after:hidden after:h-0.75 after:w-16 after:-translate-x-1/2 after:bg-ink aria-pressed:after:block"
+            >
+              {g}학년
+              <small className="font-mono text-data-note text-ink-dim">{gradeRange(g)}</small>
+            </button>
           ))}
-      </main>
+        </div>
+
+        <main>
+          {subjectsWithCount
+            .filter((s) => s.grade === grade)
+            .map((s) => (
+              <SubjectSection key={s.id} subject={s} works={worksIn(s.id)} />
+            ))}
+        </main>
+      </div>
     </>
   )
 }

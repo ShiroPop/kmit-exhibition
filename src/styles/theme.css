@@ -1,6 +1,8 @@
 /* ---------- 1. 테마 값 ---------- */
 
-:root {
+/* [data-theme="cream"]: 블랙 테마 안에서도 한 영역만 크림으로 고정할 때(작품 페이지 아래쪽) */
+:root,
+[data-theme="cream"] {
   color-scheme: light;
 
   /* 바탕과 글자 */
