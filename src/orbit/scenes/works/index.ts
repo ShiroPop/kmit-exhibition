@@ -24,7 +24,13 @@ export interface WorksScene {
 /** 중심이 나아가는 속도(시안 값) */
 const V = 72
 /** 고르지 않은 학년 궤도의 투명도(시안 값) */
-const QUIET = 0.35
+const QUIET = 0.05
+/** 궤도 끝 행성 점의 투명도 */
+const PLANET_ALPHA = {
+  picked: 0.1, // 고른 학년 점의 안쪽
+  other: 0.1, // 고르지 않은 학년 점의 안쪽
+  edge: 0.1, // 점 테두리(두 학년 같음)
+}
 const view = makeView(ELEV_HOME)
 const N0 = norm([0.3, 1, 0.1])
 
@@ -142,10 +148,10 @@ export function createWorksScene(canvas: HTMLCanvasElement, subjects: WorksSubje
   }
 
   function drawHeads(heads: Vec2[]) {
-    ctx.strokeStyle = inkA(0.9)
+    ctx.strokeStyle = inkA(PLANET_ALPHA.edge)
     ctx.lineWidth = 0.8
     heads.forEach((h, i) => {
-      ctx.fillStyle = rgba(TH.planet, orbits[i].s.grade === grade ? 1 : 0.4)
+      ctx.fillStyle = rgba(TH.planet, orbits[i].s.grade === grade ? PLANET_ALPHA.picked : PLANET_ALPHA.other)
       ctx.beginPath(); ctx.arc(h[0], h[1], 3.4, 0, Math.PI * 2); ctx.fill(); ctx.stroke()
     })
   }
