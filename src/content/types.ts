@@ -27,6 +27,9 @@ export interface Work {
   subject: string
   /** 팀 작품이면 여러 명 */
   students: string[]
+  /** 목록 카드 이미지. 없으면 null */
+  thumb: string | null
+  /** 상세 화면 이미지, 위에서부터 */
   images: string[]
 }
 
@@ -38,6 +41,21 @@ export interface CurriculumYear {
   /** 2D·3D 갈래 과목(2학년부터) */
   d2?: string[]
   d3?: string[]
+}
+
+/** 교육과정 전체: 학년별 과정과, 갈래가 다시 모이는 심화 과정 */
+export interface Curriculum {
+  years: CurriculumYear[]
+  final: { label: string; courses: string[]; note: string }
+}
+
+/** 전시 연도와 학교·학과 이름. 전시명은 넣지 않는다. */
+export interface Site {
+  /** 이 사이트가 여는 전시의 연도. 해마다 고친다 */
+  year: number
+  school: string
+  department: string
+  keywords: string[]
 }
 
 /** 지난 해 한 번의 기록 */

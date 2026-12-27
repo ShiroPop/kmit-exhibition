@@ -1,12 +1,11 @@
-import { archive } from './archive'
-import { students } from './students'
-import { subjects } from './subjects'
-import { works } from './works'
+import { archive, site, students, subjects, works } from './data'
 import worksDisplay from './works-display.json'
 
 // 원본 데이터에서 계산되는 값. 여기 있는 숫자는 손으로 적지 않는다.
 
 export const pad2 = (n: number) => String(n).padStart(2, '0')
+
+export const siteTitle = site.keywords.join(' · ')
 
 export const studentsIn = (subjectId: string) => students.filter((s) => s.subjects.includes(subjectId))
 export const worksIn = (subjectId: string) => works.filter((w) => w.subject === subjectId)

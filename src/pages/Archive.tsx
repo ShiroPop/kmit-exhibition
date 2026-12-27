@@ -1,5 +1,5 @@
 import { OrbitCanvas } from "../components/orbit/OrbitCanvas";
-import { archive } from "../content/archive";
+import { archive } from "../content/data";
 import { createArchiveScene } from "../orbit/scenes/archive";
 
 const BUTTON = "mt-6 inline-flex min-h-11 items-center border px-4.5 text-cta no-underline";

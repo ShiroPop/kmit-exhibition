@@ -8,7 +8,7 @@ import { PlanView } from "../components/home/PlanView";
 import { useScrollProgress } from "../hooks/useScrollProgress";
 import { createHomeScene, type HomeScene } from "../orbit/scenes/home";
 import { recentYears, recordLabel, subjectsWithCount } from "../content/derived";
-import { site } from "../content/site";
+import { site } from "../content/data";
 
 const subjectItems = subjectsWithCount.map((s) => ({ id: s.id, name: s.name, students: s.students }));
 const yearItems = recentYears.map((y) => ({ year: y.year, record: recordLabel(y.record) }));

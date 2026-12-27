@@ -1,9 +1,6 @@
 import { Curriculum } from '../components/intro/Curriculum'
-import { deptPoints } from '../content/department'
+import { deptPoints, site, subjects, works } from '../content/data'
 import { graduates, pad2, recordLabel, recordNo } from '../content/derived'
-import { site } from '../content/site'
-import { subjects } from '../content/subjects'
-import { works } from '../content/works'
 
 /** 올해의 관측: 모두 원본 데이터에서 계산한다 */
 const record = [

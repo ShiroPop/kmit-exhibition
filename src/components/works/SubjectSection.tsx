@@ -62,8 +62,8 @@ export function SubjectSection({ subject: s, works }: Props) {
                     </span>
                   </span>
                   <span className={thumbClass} style={{ aspectRatio: thumbRatio }}>
-                    {w.images[0] ? (
-                      <img src={w.images[0]} alt="" className="size-full object-cover" />
+                    {w.thumb ? (
+                      <img src={w.thumb} alt="" className="size-full object-cover" />
                     ) : (
                       "[작품 이미지]"
                     )}

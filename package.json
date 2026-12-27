@@ -5,7 +5,10 @@
   "type": "module",
   "homepage": "https://shiropop.github.io/kmit-exhibition",
   "scripts": {
+    "works": "node --experimental-strip-types --no-warnings scripts/build-works.ts",
+    "predev": "pnpm run works",
     "dev": "vite",
+    "prebuild": "pnpm run works",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
@@ -38,6 +41,8 @@
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.7",
     "globals": "^17.13.0",
+    "read-excel-file": "^9.3.29",
+    "sharp": "^0.35.6",
     "typescript": "~7.0.2",
     "typescript-eslint": "^8.72.0",
     "vite": "^8.3.5"

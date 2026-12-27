@@ -4,7 +4,7 @@ import { OrbitCanvas } from "../components/orbit/OrbitCanvas";
 import { SubjectSection } from "../components/works/SubjectSection";
 import { subjectsWithCount, worksIn } from "../content/derived";
 import type { Grade } from "../content/types";
-import { works } from "../content/works";
+import { works } from "../content/data";
 import { createWorksScene, type WorksScene } from "../orbit/scenes/works";
 
 const GRADES: Grade[] = [2, 3];

@@ -1,4 +1,4 @@
-import { site } from '../../content/site'
+import { site } from '../../content/data'
 
 /** 아직 만들지 않은 페이지 자리 */
 export function PageStub({ title, label }: { title: string; label: string }) {

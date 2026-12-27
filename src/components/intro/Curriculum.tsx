@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState } from 'react'
-import { curriculum } from '../../content/department'
+import { curriculum } from '../../content/data'
 
 // 교육과정 흐름도. 넓으면 SVG 한 장, 좁으면 세로 목록.
 // 좌표는 시안(intro.html)의 viewBox 1296 × 360 기준이다. 색은 theme.css 토큰을 따른다.

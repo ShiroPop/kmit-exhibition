@@ -1,4 +1,4 @@
-import { site } from "../../content/site";
+import { site } from "../../content/data";
 
 /** 왼쪽 위 제목 블록 */
 export function HomeHead() {
