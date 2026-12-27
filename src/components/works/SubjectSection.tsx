@@ -34,14 +34,14 @@ export function SubjectSection({ subject: s, works }: Props) {
             <h2 id={`h${s.id}`} className="mb-2 text-subject-title">
               {s.name}
             </h2>
-            <p className="max-w-[46ch] text-subject-desc text-ink-dim">{s.intro}</p>
+            {s.intro && <p className="max-w-[46ch] text-subject-desc text-ink-dim">{s.intro}</p>}
           </div>
           <span className="font-mono text-data-note text-ink-dim">
             작품 {works.length} · 학생 {s.students}
           </span>
         </div>
 
-        <ul className="mb-14 grid grid-cols-4 gap-7 max-tab:grid-cols-2">
+        <ul className="grid grid-cols-4 gap-7 pb-14 max-tab:grid-cols-2">
           {works.map((w) => {
             const team = w.students.length > 1;
             return (
@@ -62,11 +62,7 @@ export function SubjectSection({ subject: s, works }: Props) {
                     </span>
                   </span>
                   <span className={thumbClass} style={{ aspectRatio: thumbRatio }}>
-                    {w.thumb ? (
-                      <img src={w.thumb} alt="" className="size-full object-cover" />
-                    ) : (
-                      "[작품 이미지]"
-                    )}
+                    {w.thumb ? <img src={w.thumb} alt="" className="size-full object-cover" /> : "[작품 이미지]"}
                   </span>
                 </Link>
               </li>

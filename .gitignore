@@ -25,3 +25,7 @@ dist-ssr
 
 # pnpm works가 전시자료/이미지에서 복사하는 파일
 public/works
+
+# pnpm works가 전시자료/작품.xlsx에서 만드는 파일
+src/content/works.json
+src/content/students.json

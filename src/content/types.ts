@@ -9,8 +9,8 @@ export interface Subject {
   name: string
   grade: Grade
   band: BandStyle
-  /** 이 수업에서 무엇을 배우고 어떤 작업을 했는지, 두 줄 정도 */
-  intro: string
+  /** 이 수업에서 무엇을 배우고 어떤 작업을 했는지, 두 줄 정도. 없으면 화면에 나오지 않는다 */
+  intro?: string
 }
 
 export interface Student {
