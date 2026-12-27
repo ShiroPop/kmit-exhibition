@@ -1,14 +1,14 @@
-import { Curriculum } from '../components/intro/Curriculum'
-import { deptPoints, site, subjects, works } from '../content/data'
-import { graduates, pad2, recordLabel, recordNo } from '../content/derived'
+import { Curriculum } from "../components/intro/Curriculum";
+import { deptPoints, site, subjects, works } from "../content/data";
+import { graduates, pad2, recordLabel, recordNo } from "../content/derived";
 
 /** 올해의 관측: 모두 원본 데이터에서 계산한다 */
 const record = [
-  { label: '관측 기록', value: recordLabel(recordNo) },
-  { label: '졸업생', value: graduates },
-  { label: '교과', value: subjects.length },
-  { label: '작품', value: works.length },
-]
+  { label: "관측 기록", value: recordNo === null ? "–" : recordLabel(recordNo) },
+  { label: "졸업생", value: graduates },
+  { label: "교과", value: subjects.length },
+  { label: "작품", value: works.length },
+];
 
 export default function Intro() {
   return (
@@ -63,11 +63,8 @@ export default function Intro() {
               </div>
             ))}
           </dl>
-          <p className="ml-auto self-end font-mono text-data-note text-ink-dim max-tab:ml-0">
-            작품 데이터에서 자동으로 채워집니다
-          </p>
         </div>
       </section>
     </main>
-  )
+  );
 }

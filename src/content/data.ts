@@ -1,4 +1,3 @@
-import archiveJson from './archive.json'
 import departmentJson from './department.json'
 import siteJson from './site.json'
 import studentsJson from './students.json'
@@ -30,8 +29,28 @@ export const site: Site = siteJson
 export const deptPoints: string[] = departmentJson.points
 export const curriculum: Curriculum = departmentJson.curriculum
 
-/** 이 전시보다 이전 해만. 나중에 기록이 더해져도 이 사이트의 지난 해 목록과 관측 기록 번호는 그대로다 */
-export const archive: PastYear[] = archiveJson.filter((y) => y.year < site.year)
+/** 1KB쯤 되는 파일이라 보통 1초 안에 온다. 아카이브 서버가 멈춰도 첫 화면이 3초 넘게 비지 않게 한다 */
+const ARCHIVE_TIMEOUT_MS = 3000
+
+/**
+ * 지난 전시 기록은 아카이브 레포에서 사이트를 열 때 가져온다. 못 가져오면 null.
+ * 이 전시보다 이전 해만 남긴다. 나중에 기록이 더해져도 이 사이트의 지난 해 목록과 관측 기록 번호는 그대로다
+ */
+async function loadArchive(): Promise<PastYear[] | null> {
+  try {
+    const res = await fetch(site.archiveUrl, { signal: AbortSignal.timeout(ARCHIVE_TIMEOUT_MS) })
+    if (!res.ok) throw new Error(`응답 ${res.status}`)
+    const years: PastYear[] = await res.json()
+    return years.filter((y) => y.year < site.year)
+  } catch (error) {
+    console.error('[content] 아카이브를 가져오지 못했어요. site.json의 archiveUrl을 확인해 주세요.', error)
+    return null
+  }
+}
+
+const loadedArchive = await loadArchive()
+export const archiveFailed = loadedArchive === null
+export const archive: PastYear[] = loadedArchive ?? []
 
 export const subjects: Subject[] = subjectsJson.map((s, i) => ({
   ...s,

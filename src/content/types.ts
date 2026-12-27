@@ -56,6 +56,8 @@ export interface Site {
   school: string
   department: string
   keywords: string[]
+  /** 아카이브 레포의 archive.json 주소 */
+  archiveUrl: string
 }
 
 /** 지난 해 한 번의 기록 */

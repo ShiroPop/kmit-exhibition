@@ -1,4 +1,4 @@
-import { archive, site, students, subjects, works } from './data'
+import { archive, archiveFailed, site, students, subjects, works } from './data'
 import worksDisplay from './works-display.json'
 
 // 원본 데이터에서 계산되는 값. 여기 있는 숫자는 손으로 적지 않는다.
@@ -12,8 +12,8 @@ export const worksIn = (subjectId: string) => works.filter((w) => w.subject === 
 
 export const subjectsWithCount = subjects.map((s) => ({ ...s, students: studentsIn(s.id).length }))
 
-/** 올해의 관측 기록 번호: 지난 기록 다음 번호 */
-export const recordNo = archive.reduce((n, y) => Math.max(n, y.record), 0) + 1
+/** 올해의 관측 기록 번호: 지난 기록 다음 번호. 지난 기록을 못 가져오면 알 수 없어서 null */
+export const recordNo = archiveFailed ? null : archive.reduce((n, y) => Math.max(n, y.record), 0) + 1
 export const recordLabel = (n: number) => `No.${pad2(n)}`
 
 /** 홈에 나오는 최근 다섯 해(가까운 해부터) */
